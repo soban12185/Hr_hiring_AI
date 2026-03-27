@@ -1,0 +1,19 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+fastapi
+uvicorn
+python-multipart
+pydantic
+pydantic-settings
+qdrant-client
+langchain
+langchain-core
+langchain-openai
+langchain-community
+redis
+rq
+unstructured
+pdfminer.six
+torch
+sentence-transformers
+numpy
