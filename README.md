@@ -1,73 +1,215 @@
 # AI Hiring Assistant Platform
 
-A production-style HR assistant powered by FastAPI, LangChain, Qdrant, Redis, and RQ. 
-Extracts structured data from resumes, embeds using HuggingFace `sentence-transformers`, searches with Qdrant, scores candidates against job requirements, and provides a Conversational HR UI.
+An AI-powered recruitment platform built using **FastAPI**, **LangChain**, **OpenAI**, **Qdrant**, **Redis**, and **Docker**. The application automates resume parsing, semantic candidate matching, AI-assisted evaluation, and conversational HR support through a Retrieval-Augmented Generation (RAG) pipeline.
 
-## Features
-- **Resume Ingestion**: Async PDF uploading and parsing into structured fields (skills, experience, projects).
-- **RAG Pipeline**: Semantic search via vector database (Qdrant).
-- **Candidate Scoring**: Weights skills (50%), experience (30%), projects (20%).
-- **Conversational Chatbot**: Chat endpoint to ask "Who is best for ML?" using Langchain and Vector Context.
-- **Candidate Comparison**: AI-powered pros and cons text generator.
-- **Background Processing**: Jobs dispatched natively on Redis (RQ) to speed up FastAPI endpoints.
-- **Automated Emails**: Integrated logic for sending accepted/rejected notes via STMP.
+---
 
-## Setup Instructions
+# Overview
 
-1. **Install Requirements**
+The AI Hiring Assistant Platform streamlines the recruitment process by enabling recruiters to upload resumes, analyze candidate profiles, perform semantic searches, compare applicants, and interact with candidate information using natural language.
+
+The system combines Large Language Models (LLMs), vector search, and asynchronous processing to improve hiring efficiency and reduce manual screening effort.
+
+---
+
+# Features
+
+* Resume upload and PDF parsing
+* Structured candidate information extraction
+* Semantic resume matching using vector embeddings
+* AI-powered candidate evaluation
+* Candidate ranking based on skills, experience, and projects
+* Resume comparison using LLM-generated insights
+* Conversational HR assistant
+* Background job processing with Redis and RQ
+* Email notifications for recruitment workflow
+* RESTful API built with FastAPI
+
+---
+
+# Tech Stack
+
+| Category              | Technologies                      |
+| --------------------- | --------------------------------- |
+| Language              | Python                            |
+| Backend               | FastAPI                           |
+| LLM                   | OpenAI GPT                        |
+| AI Framework          | LangChain                         |
+| Embeddings            | HuggingFace Sentence Transformers |
+| Vector Database       | Qdrant                            |
+| Background Processing | Redis, RQ                         |
+| Database              | SQLite                            |
+| Deployment            | Docker, Docker Compose            |
+
+---
+
+# System Architecture
+
+```text
+                Recruiter
+                    │
+                    ▼
+            FastAPI REST API
+                    │
+        ┌───────────┼───────────┐
+        ▼                       ▼
+ Resume Upload            Chat Interface
+        │                       │
+        ▼                       ▼
+ Resume Parser           LangChain + OpenAI
+        │                       │
+        ▼                       │
+ Candidate Data                │
+        │                       │
+        ▼                       │
+ Sentence Embeddings            │
+        │                       │
+        ▼                       │
+ Qdrant Vector Database ◄────────┘
+        │
+        ▼
+ Candidate Ranking Engine
+        │
+        ▼
+ AI Evaluation Report
+```
+
+---
+
+# Project Structure
+
+```text
+AI-Hiring-Assistant/
+│
+├── app.py                 # FastAPI application
+├── parser.py              # Resume parsing pipeline
+├── rag_pipeline.py        # Embedding generation and Qdrant retrieval
+├── scorer.py              # Candidate ranking logic
+├── chatbot.py             # Conversational HR assistant
+├── storage.py             # SQLite database operations
+├── tasks.py               # Background processing tasks
+├── worker.py              # Redis RQ worker
+├── config.py              # Environment configuration
+├── requirements.txt
+├── docker-compose.yml
+└── README.md
+```
+
+---
+
+# Installation
+
+## Clone the Repository
+
+```bash
+git clone https://github.com/soban12185/Hr_hiring_AI.git
+cd Hr_hiring_AI
+```
+
+## Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-2. **Start Backend Services**
-Make sure Docker Desktop is available, then start Qdrant and Redis:
+## Configure Environment Variables
+
+Create a `.env` file.
+
+```env
+OPENAI_API_KEY=your_openai_api_key
+
+SMTP_SERVER=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your_email
+SMTP_PASSWORD=your_password
+```
+
+---
+
+## Start Required Services
+
 ```bash
 docker-compose up -d
 ```
 
-3. **Set your `.env` (Optional but needed for the Chatbot / Parser LLM)**
-```ini
-OPENAI_API_KEY=sk-...
-SMTP_SERVER=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USER=hr@example.com
-SMTP_PASSWORD=your_app_password
-```
+---
 
-4. **Start the RQ Worker**
-In a separate terminal, to process PDF background jobs:
+## Start Redis Worker
+
 ```bash
 python worker.py
 ```
 
-5. **Start FastAPI**
+---
+
+## Run the FastAPI Application
+
 ```bash
-uvicorn app:app --reload --port 8000
+uvicorn app:app --reload
 ```
-Then navigate to `http://localhost:8000/docs` to test endpoints.
 
-## Architecture
+API Documentation:
 
-- `app.py`: FastAPI Routes configuration.
-- `config.py`: Environment and secrets variables using Pydantic.
-- `rag_pipeline.py`: Qdrant client connection and HuggingFace Text Embeddings setup.
-- `parser.py`: PDF document processing into JSON via Langchain OpenAI struct output.
-- `scorer.py`: Calculates similarity of text inputs and vector arrays.
-- `chatbot.py`: Generative context extraction and QA LLM prompting.
-- `tasks.py` & `worker.py`: Background job consumers attached to Redis.
-- `storage.py`: Core SQLite implementation (jobs & candidates tables).
+```text
+http://localhost:8000/docs
+```
 
-- Project Structure
-.
-├── app.py               # FastAPI application
-├── parser.py            # Resume parsing pipeline
-├── rag_pipeline.py      # Qdrant retrieval & embeddings
-├── scorer.py            # Candidate ranking engine
-├── chatbot.py           # Conversational HR assistant
-├── tasks.py             # Background processing tasks
-├── worker.py            # Redis RQ worker
-├── storage.py           # SQLite database operations
-├── config.py            # Environment configuration
-├── docker-compose.yml
-├── requirements.txt
-└── README.md
+---
+
+# API Capabilities
+
+* Upload resumes
+* Parse PDF resumes
+* Generate candidate embeddings
+* Semantic resume search
+* Candidate ranking
+* Resume comparison
+* AI-powered candidate evaluation
+* Conversational HR assistant
+* Email notification workflow
+
+---
+
+# Screenshots
+
+Add screenshots of:
+
+* Dashboard
+* Resume Upload
+* Candidate Ranking
+* Candidate Comparison
+* HR Chat Assistant
+* FastAPI Swagger Documentation
+
+---
+
+# Future Improvements
+
+* Multi-user authentication
+* Job description management
+* Interview scheduling
+* Analytics dashboard
+* Candidate feedback tracking
+* Resume recommendation engine
+* Support for multiple vector databases
+
+---
+
+# Author
+
+**Soban S**
+
+AI Engineer | Generative AI Engineer | Python Developer
+
+Email: **[sobansoban12185@gmail.com](mailto:sobansoban12185@gmail.com)**
+
+GitHub: **https://github.com/soban12185**
+
+LinkedIn: **https://linkedin.com/in/soban-s-884759297**
+
+---
+
+# License
+
+This project is licensed under the MIT License.
