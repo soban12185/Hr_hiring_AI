@@ -56,3 +56,18 @@ Then navigate to `http://localhost:8000/docs` to test endpoints.
 - `chatbot.py`: Generative context extraction and QA LLM prompting.
 - `tasks.py` & `worker.py`: Background job consumers attached to Redis.
 - `storage.py`: Core SQLite implementation (jobs & candidates tables).
+
+- Project Structure
+.
+├── app.py               # FastAPI application
+├── parser.py            # Resume parsing pipeline
+├── rag_pipeline.py      # Qdrant retrieval & embeddings
+├── scorer.py            # Candidate ranking engine
+├── chatbot.py           # Conversational HR assistant
+├── tasks.py             # Background processing tasks
+├── worker.py            # Redis RQ worker
+├── storage.py           # SQLite database operations
+├── config.py            # Environment configuration
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
